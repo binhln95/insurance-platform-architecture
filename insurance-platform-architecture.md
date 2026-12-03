@@ -146,7 +146,7 @@ Use a multi-repository model under an organization such as `insurance-platform`.
 
 | Repository | Purpose |
 |---|---|
-| `insurance-platform-management` | Central project manifest, architecture, ADRs, scripts and local orchestration |
+| `insurance-platform-architecture` | Central project manifest, architecture, ADRs, scripts and local orchestration |
 | `insurance-platform-infrastructure` | AWS CDK application and infrastructure deployment workflows |
 | `insurance-platform-contracts` | Versioned integration-event and API contracts |
 | `insurance-customer-service` | Customer bounded context |
@@ -165,7 +165,7 @@ Use a multi-repository model under an organization such as `insurance-platform`.
 The management repository coordinates the collection of repositories. It does **not** contain service business source code.
 
 ```text
-insurance-platform-management/
+insurance-platform-architecture/
 ├── repositories/
 │   ├── repositories.yaml
 │   ├── dependencies.yaml
@@ -662,7 +662,7 @@ A correlation ID should flow across API requests, service operations and integra
 
 ## 12. Architecture decision records (ADRs)
 
-Maintain decisions in `insurance-platform-management/architecture/adr/`.
+Maintain decisions in `insurance-platform-architecture/architecture/adr/`.
 
 Suggested initial ADRs:
 

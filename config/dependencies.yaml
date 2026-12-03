@@ -1,0 +1,47 @@
+# Repository-level dependencies: which repositories must be available
+# (cloned, built or published) before another one can be built or integrated.
+#
+# NOTE: this is repository / build-integration dependency only. It does NOT
+# allow a microservice to reference another service's domain model. Services
+# share versioned contracts (insurance-platform-contracts), never Domain code.
+#
+# Format:
+#   <repository>:
+#     - <repository it depends on>
+#
+# Every name must exist in repositories.yaml. Cycles are rejected by
+# `make validate`. build-all.sh uses this file to decide build order.
+
+dependencies:
+  insurance-platform-infrastructure:
+    - insurance-platform-contracts
+
+  insurance-customer-service:
+    - insurance-platform-contracts
+
+  insurance-product-service:
+    - insurance-platform-contracts
+
+  insurance-application-service:
+    - insurance-platform-contracts
+
+  insurance-underwriting-service:
+    - insurance-platform-contracts
+
+  insurance-policy-service:
+    - insurance-platform-contracts
+
+  insurance-billing-service:
+    - insurance-platform-contracts
+
+  insurance-claims-service:
+    - insurance-platform-contracts
+
+  insurance-notification-service:
+    - insurance-platform-contracts
+
+  insurance-graphql-gateway:
+    - insurance-customer-service
+    - insurance-product-service
+    - insurance-application-service
+    - insurance-policy-service

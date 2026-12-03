@@ -1,0 +1,49 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors / IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+
+# Secrets and local environment — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+tmp/
+.tmp/
+
+# -----------------------------------------------------------------------------
+# This repository is the project OVERVIEW only: manifest, architecture, docs,
+# scripts. Service and other platform code lives in its own repositories and
+# must never be committed or pushed from here.
+# -----------------------------------------------------------------------------
+
+# Service folders (Backend/Services/<service>) and any other code folders
+/Backend/
+/Frontend/
+/Services/
+
+# Platform repositories (insurance-*-service, contracts, infrastructure, gateway)
+/insurance-*/
+**/insurance-*-service/
+**/insurance-platform-contracts/
+**/insurance-platform-infrastructure/
+**/insurance-graphql-gateway/
+
+# .NET / Node build output, in case code is copied here by mistake
+bin/
+obj/
+node_modules/
+cdk.out/
+*.sln
+*.slnx
+*.csproj

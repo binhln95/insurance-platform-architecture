@@ -1,0 +1,63 @@
+# Single source of truth for the platform's repository inventory.
+#
+# Every script in scripts/ reads this file. To add or remove a repository,
+# change it here, run `make validate`, and open a pull request.
+#
+# Allowed types: management | infrastructure | contracts | service | gateway
+#
+# Keep the layout simple (one "- name:" per entry, "type:" on the next line):
+# the scripts parse it with plain shell tools, not a full YAML parser.
+
+organization: binhln95
+
+# SSH host used in clone URLs: git@<git_host>:<organization>/<name>.git
+# "github.com-binhln95" is an SSH alias (~/.ssh/config) for the personal
+# GitHub account. Use "github.com" if you have no alias.
+git_host: github.com-binhln95
+
+# Where each repository type is cloned, relative to the workspace folder
+# (WORKSPACE_DIR, default: the parent folder of this repository).
+# Types not listed here are cloned directly into the workspace folder.
+# The management repository is never moved: it is this checkout.
+paths:
+  service: Backend/Services
+
+repositories:
+  - name: insurance-platform-architecture
+    type: management
+
+  - name: insurance-platform-infrastructure
+    type: infrastructure
+
+  - name: insurance-platform-contracts
+    type: contracts
+
+  - name: insurance-customer-service
+    type: service
+
+  - name: insurance-product-service
+    type: service
+
+  - name: insurance-application-service
+    type: service
+
+  - name: insurance-underwriting-service
+    type: service
+
+  - name: insurance-policy-service
+    type: service
+
+  - name: insurance-billing-service
+    type: service
+
+  - name: insurance-claims-service
+    type: service
+
+  - name: insurance-identity-service
+    type: service
+
+  - name: insurance-notification-service
+    type: service
+
+  - name: insurance-graphql-gateway
+    type: gateway

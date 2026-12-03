@@ -1,0 +1,17 @@
+# Platform-wide technology baseline. Repositories should align with these
+# versions; change them here first (with an ADR if the change is significant).
+
+runtime:
+  dotnet: "8.0"
+
+infrastructure:
+  language: typescript
+  framework: aws-cdk
+
+graphql:
+  federation: true
+  gateway: apollo-router
+
+messaging:
+  broker: aws-sns
+  consumer: aws-sqs
