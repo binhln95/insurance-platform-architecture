@@ -15,10 +15,10 @@ organization: binhln95
 # GitHub account. Use "github.com" if you have no alias.
 git_host: github.com-binhln95
 
-# Where each repository type is cloned, relative to the workspace folder
-# (WORKSPACE_DIR, default: the parent folder of this repository).
-# Types not listed here are cloned directly into the workspace folder.
-# The management repository is never moved: it is this checkout.
+# Where each repository type is cloned, relative to this repository
+# (or to WORKSPACE_DIR if set). Types not listed here are cloned directly
+# into the repository root. Every clone is hidden by .gitignore, so its code
+# is never committed or pushed from this repository.
 paths:
   service: Backend/Services
 

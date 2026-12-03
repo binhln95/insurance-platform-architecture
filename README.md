@@ -2,19 +2,19 @@
 
 Central project manifest, architecture, ADRs, scripts and local orchestration for the **Insurance Platform**: a learning/reference implementation of an insurance system built from independently deployable .NET 8 services on AWS.
 
-This repository is the **project overview**: it coordinates the other platform repositories but does **not** contain their code. Each service is its own Git repository and is committed and pushed from there. The [.gitignore](.gitignore) blocks `Backend/`, `insurance-*` repository folders and .NET/Node build output, so service code cannot be committed here by mistake.
+This repository is the **project overview**. `make pull` brings the latest code of every platform repository **into this folder**, with services under `Backend/Services/`, so the whole project can be browsed in one place. That code is hidden by [.gitignore](.gitignore): it is never committed or pushed from this repository. Each service is its own Git repository and is committed and pushed from its own folder.
 
 ---
 
 ## Quick start
 
 ```bash
-# Validate the config and clone every platform repository
-# from github.com/binhln95 (over the github.com-binhln95 SSH alias)
-make setup
+# Get the latest code of every platform repository from github.com/binhln95
+# (clones what is missing, pulls the rest) into Backend/Services/ etc.
+make pull
 
 # Everyday
-make sync      # pull all repositories, then show status
+make sync      # pull, then show status
 make build     # build all cloned repositories in dependency order
 ```
 
@@ -49,7 +49,17 @@ insurance-platform-architecture/
 ├── insurance-platform-architecture.md   # Full architecture design
 ├── Makefile
 ├── README.md
-└── .gitignore
+├── .gitignore
+│
+│   Filled by `make pull`, ignored by Git (never committed or pushed from here):
+├── Backend/
+│   └── Services/
+│       ├── insurance-customer-service/
+│       ├── insurance-product-service/
+│       └── ...                          # every type: service repository
+├── insurance-platform-contracts/
+├── insurance-platform-infrastructure/
+└── insurance-graphql-gateway/
 ```
 
 ---
@@ -62,7 +72,7 @@ insurance-platform-architecture/
 | `make clone` | Validate, then clone every repository that is not yet cloned |
 | `make setup` | Same as `clone`, for first-time setup |
 | `make gitignore` | Opt-in only: copy [templates/service/.gitignore](templates/service/.gitignore) into each cloned service that has none. `FORCE=1` replaces a different one. Changes stay uncommitted in the service repositories |
-| `make pull` | Fast-forward pull each repository. Skips repositories with local changes, no upstream or diverged history |
+| `make pull` | Get the latest code of every repository: clone missing ones, then fast-forward pull. Skips repositories with local changes or diverged history |
 | `make status` | Table of branch, uncommitted changes and upstream sync for every repository |
 | `make status-fetch` | Same as `status`, after `git fetch` |
 | `make sync` | `pull` + `status` |
@@ -74,7 +84,7 @@ The scripts also run on their own (`./scripts/status-all.sh --fetch`, `./scripts
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `WORKSPACE_DIR` | Parent folder of this repository | Where platform repositories are cloned |
+| `WORKSPACE_DIR` | This repository | Where platform repositories are cloned |
 | `GITHUB_ORG` | `organization` in `repositories.yaml` | Override the GitHub organization |
 | `GIT_REMOTE_BASE` | `git@<git_host>:<organization>` from `repositories.yaml` | Override the clone URL prefix, e.g. `https://github.com/binhln95` |
 | `NO_COLOR` | unset | Disable coloured output |
@@ -87,20 +97,7 @@ The scripts also run on their own (`./scripts/status-all.sh --fetch`, `./scripts
 
 The single source of truth for which repositories make up the platform. Each entry has a `name` and a `type`: `management`, `infrastructure`, `contracts`, `service` or `gateway`.
 
-The `paths:` section decides where each type is cloned, relative to the workspace folder. Services go under `Backend/Services/`; types without a mapping go directly in the workspace folder:
-
-```text
-InsurancePlatform/                          ← workspace (WORKSPACE_DIR)
-├── Workspace/                              ← this repository
-├── Backend/
-│   └── Services/
-│       ├── insurance-customer-service/
-│       ├── insurance-product-service/
-│       └── ...                             ← all type: service repositories
-├── insurance-platform-contracts/
-├── insurance-platform-infrastructure/
-└── insurance-graphql-gateway/
-```
+The `paths:` section decides where each type is cloned inside this repository. Services go under `Backend/Services/`; types without a mapping go in the repository root. Every clone is covered by `.gitignore`.
 
 | Repository | Type | Purpose |
 |---|---|---|

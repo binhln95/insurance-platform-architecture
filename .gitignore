@@ -22,9 +22,11 @@ tmp/
 .tmp/
 
 # -----------------------------------------------------------------------------
-# This repository is the project OVERVIEW only: manifest, architecture, docs,
-# scripts. Service and other platform code lives in its own repositories and
-# must never be committed or pushed from here.
+# This repository is the project OVERVIEW: manifest, architecture, docs,
+# scripts. `make pull` clones/pulls every platform repository INTO this folder
+# (services under Backend/Services/) so the whole project is browsable here,
+# but that code belongs to its own repositories: it is ignored below and can
+# never be committed or pushed from this repository.
 # -----------------------------------------------------------------------------
 
 # Service folders (Backend/Services/<service>) and any other code folders

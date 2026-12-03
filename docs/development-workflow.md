@@ -21,7 +21,7 @@ The scripts work with the macOS default Bash 3.2 and need no YAML tooling.
 git clone git@github.com-binhln95:binhln95/insurance-platform-architecture.git
 cd insurance-platform-architecture
 
-make setup    # validate the configuration and clone everything
+make pull     # get the latest code of every platform repository into this folder
 ```
 
 Clone URLs are built from `config/repositories.yaml` as `git@<git_host>:<organization>/<name>.git`. Here that is `git@github.com-binhln95:binhln95/<name>.git`, where `github.com-binhln95` is an SSH host alias for the personal GitHub account. On a machine without that alias, add it to `~/.ssh/config`:
@@ -33,35 +33,37 @@ Host github.com-binhln95
   IdentityFile ~/.ssh/<personal-key>
 ```
 
-Repositories are cloned into the workspace folder (the parent of this repository by default). Services go under `Backend/Services/`, as set by `paths:` in `config/repositories.yaml`:
+`make pull` clones missing repositories and fast-forwards the rest, **inside this repository**. Services go under `Backend/Services/`, as set by `paths:` in `config/repositories.yaml`:
 
 ```text
-<workspace>/
-├── Workspace/                             ← this repository (insurance-platform-architecture)
-├── Backend/
+insurance-platform-architecture/           ← this repository (project overview)
+├── config/  docs/  scripts/  ...          ← committed here
+├── Backend/                               ← ignored by .gitignore
 │   └── Services/
-│       ├── insurance-customer-service/
+│       ├── insurance-customer-service/    ← its own Git repository
 │       ├── insurance-policy-service/
 │       └── ...                            ← every repository with type: service
-├── insurance-platform-contracts/
-├── insurance-platform-infrastructure/
-└── insurance-graphql-gateway/
+├── insurance-platform-contracts/          ← ignored
+├── insurance-platform-infrastructure/     ← ignored
+└── insurance-graphql-gateway/             ← ignored
 ```
 
-To place another repository type in its own folder, add a line under `paths:` (for example `gateway: Backend/Gateway`) and move any existing clones there. Change the workspace location with `WORKSPACE_DIR`. To override the clone URL prefix for one run, set `GIT_REMOTE_BASE` (for example `GIT_REMOTE_BASE=https://github.com/binhln95 make clone`).
+The cloned folders are listed in `.gitignore`, so `git status` here never shows service changes and service code can never be committed or pushed from this repository. Each clone is still a normal Git repository: to change a service, work and push inside its own folder.
+
+To place another repository type in its own folder, add a line under `paths:` (for example `gateway: Backend/Gateway`) and move any existing clones there. To clone somewhere else entirely, set `WORKSPACE_DIR`. To override the clone URL prefix for one run, set `GIT_REMOTE_BASE` (for example `GIT_REMOTE_BASE=https://github.com/binhln95 make clone`).
 
 ## Daily loop
 
 ```bash
 make sync                 # pull every repository, then show status
-cd ../Backend/Services/insurance-policy-service
+cd Backend/Services/insurance-policy-service   # its own repository
 git switch -c feature/policy-cancellation
 # ... change, test ...
 git push -u origin feature/policy-cancellation
 # open a pull request
 ```
 
-- `make pull` only fast-forwards. Repositories with uncommitted changes or diverged history are skipped and reported, never merged or rebased.
+- `make pull` clones anything missing, then only fast-forwards. Empty repositories are skipped until something is pushed. Repositories with uncommitted changes or diverged history are skipped and reported, never merged or rebased.
 - `make status-fetch` shows which repositories are ahead of or behind their upstream.
 - `make build` builds every cloned repository in dependency order.
 

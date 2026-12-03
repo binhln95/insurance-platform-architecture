@@ -6,7 +6,8 @@
 #
 # Environment overrides:
 #   WORKSPACE_DIR    Where platform repositories live.
-#                    Default: the parent directory of this repository.
+#                    Default: this repository itself. Clones go under it
+#                    (e.g. Backend/Services/) and are hidden by .gitignore.
 #   GITHUB_ORG       Overrides `organization` from config/repositories.yaml.
 #   GIT_REMOTE_BASE  Clone URL prefix. Default: git@<git_host>:<organization>,
 #                    both read from config/repositories.yaml.
@@ -18,7 +19,7 @@ CONFIG_DIR="$ROOT_DIR/config"
 REPOS_FILE="$CONFIG_DIR/repositories.yaml"
 DEPS_FILE="$CONFIG_DIR/dependencies.yaml"
 VERSIONS_FILE="$CONFIG_DIR/versions.yaml"
-WORKSPACE_DIR="${WORKSPACE_DIR:-$(cd "$ROOT_DIR/.." && pwd)}"
+WORKSPACE_DIR="${WORKSPACE_DIR:-$ROOT_DIR}"
 
 ORG_PLACEHOLDER="YOUR_GITHUB_ORG"
 ALLOWED_TYPES="management infrastructure contracts service gateway"

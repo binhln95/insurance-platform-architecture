@@ -38,7 +38,9 @@ while read -r name _type <&3; do
     changes_col="${C_YELLOW}$(pad "$changes" 10)${C_RESET}"
   fi
 
-  if counts="$(git -C "$dir" rev-list --left-right --count '@{u}...HEAD' 2>/dev/null)"; then
+  if ! git -C "$dir" rev-parse -q --verify HEAD >/dev/null 2>&1; then
+    upstream="empty repository"
+  elif counts="$(git -C "$dir" rev-list --left-right --count '@{u}...HEAD' 2>/dev/null)"; then
     behind="${counts%%[[:space:]]*}"; ahead="${counts##*[[:space:]]}"
     if [ "$ahead" -eq 0 ] && [ "$behind" -eq 0 ]; then
       upstream="in sync"
