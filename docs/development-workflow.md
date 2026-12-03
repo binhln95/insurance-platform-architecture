@@ -43,6 +43,8 @@ insurance-platform-architecture/           ← this repository (project overview
 │       ├── insurance-customer-service/    ← its own Git repository
 │       ├── insurance-policy-service/
 │       └── ...                            ← every repository with type: service
+├── Frontend/                              ← ignored
+│   └── insurance-frontend-service/        ← type: frontend
 ├── insurance-platform-contracts/          ← ignored
 ├── insurance-platform-infrastructure/     ← ignored
 └── insurance-graphql-gateway/             ← ignored

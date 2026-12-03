@@ -57,6 +57,8 @@ insurance-platform-architecture/
 │       ├── insurance-customer-service/
 │       ├── insurance-product-service/
 │       └── ...                          # every type: service repository
+├── Frontend/
+│   └── insurance-frontend-service/      # type: frontend
 ├── insurance-platform-contracts/
 ├── insurance-platform-infrastructure/
 └── insurance-graphql-gateway/
@@ -95,7 +97,7 @@ The scripts also run on their own (`./scripts/status-all.sh --fetch`, `./scripts
 
 ### `config/repositories.yaml`
 
-The single source of truth for which repositories make up the platform. Each entry has a `name` and a `type`: `management`, `infrastructure`, `contracts`, `service` or `gateway`.
+The single source of truth for which repositories make up the platform. Each entry has a `name` and a `type`: `management`, `infrastructure`, `contracts`, `service`, `gateway` or `frontend`.
 
 The `paths:` section decides where each type is cloned inside this repository. Services go under `Backend/Services/`; types without a mapping go in the repository root. Every clone is covered by `.gitignore`.
 
@@ -114,6 +116,7 @@ The `paths:` section decides where each type is cloned inside this repository. S
 | `insurance-identity-service` | service | Identity integration and authorization |
 | `insurance-notification-service` | service | Notification delivery |
 | `insurance-graphql-gateway` | gateway | Apollo Router configuration and supergraph composition |
+| `insurance-frontend-service` | frontend | Web frontend of the system; calls the platform through the GraphQL gateway |
 
 ### `config/dependencies.yaml`
 

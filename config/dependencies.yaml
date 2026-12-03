@@ -45,3 +45,7 @@ dependencies:
     - insurance-product-service
     - insurance-application-service
     - insurance-policy-service
+
+  # The frontend calls the platform only through the GraphQL gateway (supergraph).
+  insurance-frontend-service:
+    - insurance-graphql-gateway

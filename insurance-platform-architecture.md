@@ -159,6 +159,7 @@ Use a multi-repository model under an organization such as `insurance-platform`.
 | `insurance-identity-service` | Identity integration and authorization capabilities |
 | `insurance-notification-service` | Notification delivery |
 | `insurance-graphql-gateway` | Apollo Router configuration and supergraph composition assets |
+| `insurance-frontend-service` | Web frontend of the system; calls the platform through Apollo Router |
 
 ### Management repository
 

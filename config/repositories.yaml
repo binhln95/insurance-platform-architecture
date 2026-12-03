@@ -3,7 +3,7 @@
 # Every script in scripts/ reads this file. To add or remove a repository,
 # change it here, run `make validate`, and open a pull request.
 #
-# Allowed types: management | infrastructure | contracts | service | gateway
+# Allowed types: management | infrastructure | contracts | service | gateway | frontend
 #
 # Keep the layout simple (one "- name:" per entry, "type:" on the next line):
 # the scripts parse it with plain shell tools, not a full YAML parser.
@@ -21,6 +21,7 @@ git_host: github.com-binhln95
 # is never committed or pushed from this repository.
 paths:
   service: Backend/Services
+  frontend: Frontend
 
 repositories:
   - name: insurance-platform-architecture
@@ -61,3 +62,7 @@ repositories:
 
   - name: insurance-graphql-gateway
     type: gateway
+
+  # Web frontend of the system: talks to the platform through the GraphQL gateway.
+  - name: insurance-frontend-service
+    type: frontend
