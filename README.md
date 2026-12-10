@@ -42,6 +42,7 @@ insurance-platform-architecture/
 │   └── service/.gitignore       # Standard .gitignore for every .NET service
 ├── docs/
 │   ├── development-workflow.md
+│   ├── deployment.md
 │   ├── branching-strategy.md
 │   └── pull-request-guidelines.md
 ├── .github/
@@ -154,6 +155,7 @@ The full design, diagrams, ADR list and roadmap are in [insurance-platform-archi
 ## Contributing
 
 - [Development workflow](docs/development-workflow.md): setup, the daily loop, and changes across repositories
+- [Deployment](docs/deployment.md): AWS runtime architecture, the first deployment, and releasing each service on its own
 - [Branching strategy](docs/branching-strategy.md): trunk-based development, branch naming and branch protection
 - [Pull request guidelines](docs/pull-request-guidelines.md): PR size, titles, and review expectations
 
