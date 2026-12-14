@@ -22,7 +22,7 @@ dependencies:
   insurance-product-service:
     - insurance-platform-contracts
 
-  insurance-application-service:
+  insurance-quotation-service:
     - insurance-platform-contracts
 
   insurance-underwriting-service:
@@ -43,7 +43,7 @@ dependencies:
   insurance-graphql-gateway:
     - insurance-customer-service
     - insurance-product-service
-    - insurance-application-service
+    - insurance-quotation-service
     - insurance-policy-service
 
   # The frontend calls the platform only through the GraphQL gateway (supergraph).

@@ -39,7 +39,7 @@ repositories:
   - name: insurance-product-service
     type: service
 
-  - name: insurance-application-service
+  - name: insurance-quotation-service
     type: service
 
   - name: insurance-underwriting-service

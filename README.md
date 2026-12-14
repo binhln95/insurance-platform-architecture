@@ -109,7 +109,7 @@ The `paths:` section decides where each type is cloned inside this repository. S
 | `insurance-platform-contracts` | contracts | Versioned integration-event and API contracts |
 | `insurance-customer-service` | service | Customer bounded context |
 | `insurance-product-service` | service | Product bounded context |
-| `insurance-application-service` | service | Application bounded context |
+| `insurance-quotation-service` | service | Quotation bounded context |
 | `insurance-underwriting-service` | service | Underwriting bounded context |
 | `insurance-policy-service` | service | Policy bounded context |
 | `insurance-billing-service` | service | Billing bounded context |

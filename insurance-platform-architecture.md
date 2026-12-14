@@ -151,7 +151,7 @@ Use a multi-repository model under an organization such as `insurance-platform`.
 | `insurance-platform-contracts` | Versioned integration-event and API contracts |
 | `insurance-customer-service` | Customer bounded context |
 | `insurance-product-service` | Product bounded context |
-| `insurance-application-service` | Application bounded context |
+| `insurance-quotation-service` | Quotation bounded context |
 | `insurance-underwriting-service` | Underwriting bounded context |
 | `insurance-policy-service` | Policy bounded context |
 | `insurance-billing-service` | Billing bounded context |
