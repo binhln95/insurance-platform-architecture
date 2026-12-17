@@ -3,7 +3,7 @@
 # Every script in scripts/ reads this file. To add or remove a repository,
 # change it here, run `make validate`, and open a pull request.
 #
-# Allowed types: management | infrastructure | contracts | service | gateway | frontend
+# Allowed types: management | infrastructure | contracts | service | gateway | frontend | observability
 #
 # Keep the layout simple (one "- name:" per entry, "type:" on the next line):
 # the scripts parse it with plain shell tools, not a full YAML parser.
@@ -66,3 +66,8 @@ repositories:
   # Web frontend of the system: talks to the platform through the GraphQL gateway.
   - name: insurance-frontend-service
     type: frontend
+
+  # Local monitoring stack (Grafana, Prometheus, Loki, Alloy) for the platform's
+  # Docker containers. Docker Compose only, nothing to build.
+  - name: insurance-observability-service
+    type: observability

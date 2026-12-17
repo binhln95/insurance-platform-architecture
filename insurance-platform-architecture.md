@@ -160,6 +160,7 @@ Use a multi-repository model under an organization such as `insurance-platform`.
 | `insurance-notification-service` | Notification delivery |
 | `insurance-graphql-gateway` | Apollo Router configuration and supergraph composition assets |
 | `insurance-frontend-service` | Web frontend of the system; calls the platform through Apollo Router |
+| `insurance-observability-service` | Local monitoring stack (Grafana, Prometheus, Loki, Alloy) for the platform's Docker containers |
 
 ### Management repository
 

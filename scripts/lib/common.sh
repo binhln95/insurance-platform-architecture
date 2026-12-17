@@ -22,7 +22,7 @@ VERSIONS_FILE="$CONFIG_DIR/versions.yaml"
 WORKSPACE_DIR="${WORKSPACE_DIR:-$ROOT_DIR}"
 
 ORG_PLACEHOLDER="YOUR_GITHUB_ORG"
-ALLOWED_TYPES="management infrastructure contracts service gateway frontend"
+ALLOWED_TYPES="management infrastructure contracts service gateway frontend observability"
 
 # --- output ------------------------------------------------------------------
 

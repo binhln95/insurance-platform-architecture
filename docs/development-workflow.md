@@ -47,7 +47,8 @@ insurance-platform-architecture/           ← this repository (project overview
 │   └── insurance-frontend-service/        ← type: frontend
 ├── insurance-platform-contracts/          ← ignored
 ├── insurance-platform-infrastructure/     ← ignored
-└── insurance-graphql-gateway/             ← ignored
+├── insurance-graphql-gateway/             ← ignored
+└── insurance-observability-service/       ← ignored, type: observability
 ```
 
 The cloned folders are listed in `.gitignore`, so `git status` here never shows service changes and service code can never be committed or pushed from this repository. Each clone is still a normal Git repository: to change a service, work and push inside its own folder.

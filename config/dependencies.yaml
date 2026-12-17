@@ -49,3 +49,8 @@ dependencies:
   # The frontend calls the platform only through the GraphQL gateway (supergraph).
   insurance-frontend-service:
     - insurance-graphql-gateway
+
+  # Observability joins the "insurance-platform" Docker network that the
+  # gateway's `make up` creates, and scrapes the router's metrics.
+  insurance-observability-service:
+    - insurance-graphql-gateway

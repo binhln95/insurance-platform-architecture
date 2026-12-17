@@ -6,6 +6,46 @@ This repository is the **project overview**. `make pull` brings the latest code 
 
 ---
 
+## Repositories
+
+Every repository lives under [github.com/binhln95](https://github.com/binhln95). The list below matches [config/repositories.yaml](config/repositories.yaml), which the scripts read.
+
+### Platform
+
+| Repository | Type | Local folder | Purpose |
+|---|---|---|---|
+| [insurance-platform-architecture](https://github.com/binhln95/insurance-platform-architecture) | management | `./` (this repository) | Manifest, architecture, ADRs, scripts and docs |
+| [insurance-platform-infrastructure](https://github.com/binhln95/insurance-platform-infrastructure) | infrastructure | `insurance-platform-infrastructure/` | AWS CDK application and deployment workflows |
+| [insurance-platform-contracts](https://github.com/binhln95/insurance-platform-contracts) | contracts | `insurance-platform-contracts/` | Versioned integration-event and API contracts |
+| [insurance-graphql-gateway](https://github.com/binhln95/insurance-graphql-gateway) | gateway | `insurance-graphql-gateway/` | Apollo Router configuration and supergraph composition |
+| [insurance-observability-service](https://github.com/binhln95/insurance-observability-service) | observability | `insurance-observability-service/` | Local monitoring stack (Grafana, Prometheus, Loki, Alloy) for the platform's Docker containers |
+
+### Backend services
+
+Cloned under `Backend/Services/`. One service per bounded context, each with its own database.
+
+| Repository | Purpose |
+|---|---|
+| [insurance-customer-service](https://github.com/binhln95/insurance-customer-service) | Customer bounded context |
+| [insurance-product-service](https://github.com/binhln95/insurance-product-service) | Product bounded context |
+| [insurance-quotation-service](https://github.com/binhln95/insurance-quotation-service) | Quotation bounded context |
+| [insurance-underwriting-service](https://github.com/binhln95/insurance-underwriting-service) | Underwriting bounded context |
+| [insurance-policy-service](https://github.com/binhln95/insurance-policy-service) | Policy bounded context |
+| [insurance-billing-service](https://github.com/binhln95/insurance-billing-service) | Billing bounded context |
+| [insurance-claims-service](https://github.com/binhln95/insurance-claims-service) | Claims bounded context |
+| [insurance-identity-service](https://github.com/binhln95/insurance-identity-service) | Identity integration and authorization |
+| [insurance-notification-service](https://github.com/binhln95/insurance-notification-service) | Notification delivery |
+
+### Frontend
+
+Cloned under `Frontend/`.
+
+| Repository | Purpose |
+|---|---|
+| [insurance-frontend-service](https://github.com/binhln95/insurance-frontend-service) | Web frontend; calls the platform only through the GraphQL gateway |
+
+---
+
 ## Quick start
 
 ```bash
@@ -62,7 +102,8 @@ insurance-platform-architecture/
 │   └── insurance-frontend-service/      # type: frontend
 ├── insurance-platform-contracts/
 ├── insurance-platform-infrastructure/
-└── insurance-graphql-gateway/
+├── insurance-graphql-gateway/
+└── insurance-observability-service/
 ```
 
 ---
@@ -98,26 +139,11 @@ The scripts also run on their own (`./scripts/status-all.sh --fetch`, `./scripts
 
 ### `config/repositories.yaml`
 
-The single source of truth for which repositories make up the platform. Each entry has a `name` and a `type`: `management`, `infrastructure`, `contracts`, `service`, `gateway` or `frontend`.
+The single source of truth for which repositories make up the platform (see [Repositories](#repositories)). Each entry has a `name` and a `type`: `management`, `infrastructure`, `contracts`, `service`, `gateway`, `frontend` or `observability`.
 
-The `paths:` section decides where each type is cloned inside this repository. Services go under `Backend/Services/`; types without a mapping go in the repository root. Every clone is covered by `.gitignore`.
+The `paths:` section decides where each type is cloned inside this repository: `service` goes under `Backend/Services/`, `frontend` under `Frontend/`, and types without a mapping go in the repository root. Every clone is covered by `.gitignore`.
 
-| Repository | Type | Purpose |
-|---|---|---|
-| `insurance-platform-architecture` | management | This repository |
-| `insurance-platform-infrastructure` | infrastructure | AWS CDK application and deployment workflows |
-| `insurance-platform-contracts` | contracts | Versioned integration-event and API contracts |
-| `insurance-customer-service` | service | Customer bounded context |
-| `insurance-product-service` | service | Product bounded context |
-| `insurance-quotation-service` | service | Quotation bounded context |
-| `insurance-underwriting-service` | service | Underwriting bounded context |
-| `insurance-policy-service` | service | Policy bounded context |
-| `insurance-billing-service` | service | Billing bounded context |
-| `insurance-claims-service` | service | Claims bounded context |
-| `insurance-identity-service` | service | Identity integration and authorization |
-| `insurance-notification-service` | service | Notification delivery |
-| `insurance-graphql-gateway` | gateway | Apollo Router configuration and supergraph composition |
-| `insurance-frontend-service` | frontend | Web frontend of the system; calls the platform through the GraphQL gateway |
+To add a repository: add it here (and to `config/dependencies.yaml` if it depends on another), run `make validate`, then `make pull`.
 
 ### `config/dependencies.yaml`
 
